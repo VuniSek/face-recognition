@@ -21,9 +21,9 @@ import os
 from pathlib import Path
 from insightface.app import FaceAnalysis
 
-# ============================================================
+
 # KONFIGURASI
-# ============================================================
+
 KNOWN_FACES_DIR = Path("known_faces")
 TEST_DIR = Path("test_images")
 DB_PATH = "face_db.pkl"
@@ -34,9 +34,9 @@ app = FaceAnalysis(name=MODEL_NAME, providers=["CPUExecutionProvider"])
 app.prepare(ctx_id=0, det_size=(640, 640))
 
 
-# ============================================================
+
 # 1. BUILD DATABASE
-# ============================================================
+
 def build_database():
     db = {}
     for person_dir in sorted(KNOWN_FACES_DIR.iterdir()):
@@ -89,9 +89,9 @@ def build_database_from_n_photos(person_dir: Path, n: int):
     return mean_emb / np.linalg.norm(mean_emb)
 
 
-# ============================================================
+
 # 2. RECOGNIZE SINGLE IMAGE
-# ============================================================
+
 def recognize_image(img_path: str, db: dict, threshold: float = THRESHOLD):
     img = cv2.imread(img_path)
     if img is None:
@@ -125,9 +125,9 @@ def recognize_image(img_path: str, db: dict, threshold: float = THRESHOLD):
     return img, results
 
 
-# ============================================================
+
 # 3. LIVE RECOGNITION (WEBCAM)
-# ============================================================
+
 def live_recognition(db: dict):
     cap = cv2.VideoCapture(0)
     print("Webcam dimulai. Tekan 'q' untuk keluar, 'r' untuk rebuild DB.")
@@ -166,9 +166,9 @@ def live_recognition(db: dict):
     cv2.destroyAllWindows()
 
 
-# ============================================================
+
 # 4. TUGAS ANALISIS FA1: distribusi similarity genuine vs impostor
-# ============================================================
+
 def evaluate_threshold_sensitivity(db: dict, test_dir: Path = TEST_DIR):
     """
     Untuk setiap foto uji, cocokkan dengan seluruh database.
@@ -232,9 +232,9 @@ def roc_curve_manual(genuine_scores, impostor_scores, thresholds=None):
     return results
 
 
-# ============================================================
+
 # MAIN
-# ============================================================
+
 if __name__ == "__main__":
     if os.path.exists(DB_PATH):
         print(f"Memuat database yang ada dari {DB_PATH}")
